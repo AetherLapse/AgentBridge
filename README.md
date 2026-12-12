@@ -17,11 +17,25 @@ An Android app that lets a remote agent *see and drive* the device, rather than 
 
 | Item | Value |
 |---|---|
-| Last shipped build | `ClaudiaBridge-v0.3.apk` |
-| Package | `com.aether.agentbridge` (was `com.claudia.bridge`) |
-| State | source lost with the old build host — being restored |
+| Last shipped build | `ClaudiaBridge-v1.8.apk` (3.8 MB) — **not** published, it embeds a live endpoint and token |
+| Package in the binary | `com.aether.claudiabridge` → to become `com.aether.agentbridge` |
+| Source | recovered from the v1.8 APK and **scrubbed**, see `NOTES.md` |
 
-v0.3 was the build where screen capture started working end to end after the permission flow was fixed.
+## Layout
+
+```
+src/com/aether/claudiabridge/  nine classes: service, WS client, a11y control, VPN
+res/                           layouts, drawables, values
+AndroidManifest.xml            decoded manifest
+NOTES.md                       provenance + the exact scrub report — read this first
+```
+
+## Private data
+
+The binary carried this project's real server address, a default auth token and 22 VPN route carve-outs that pinned
+the server's exact /28–/31 neighbourhood. **All three are removed here** and replaced with placeholders
+(`YOUR_SERVER_HOST`, `CHANGE_ME`, `YOUR_SERVER_IP/32`); supply them at build time. The APK is therefore kept out of
+the releases — attaching it would republish exactly what the scrub removed.
 
 ## Notes
 
@@ -31,5 +45,6 @@ accessibility tree, nothing more.
 
 ## Build
 
-Kotlin, standard Android Gradle project — `./gradlew assembleDebug`. Not yet verified on this host (no Android SDK
-or build JDK installed here).
+Needs an Android SDK and JDK, neither on this host — nothing here compiles yet. Rebuild path: scaffold a Gradle
+project on `com.aether.agentbridge`, port `BridgeService` and `WsClient` first (the transport is the hard part),
+then `ControlService` and the VPN split-tunnel.

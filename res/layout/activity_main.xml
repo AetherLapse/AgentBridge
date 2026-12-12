@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/brut_cream"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            style="@style/BrutTitle"/>
+        <TextView
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/brut_black"
+            android:paddingTop="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/subtitle"/>
+        <TextView
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/brut_black"
+            android:id="@+id/status_text"
+            android:background="@drawable/brut_input"
+            android:padding="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"/>
+        <EditText
+            android:id="@+id/url_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="SERVER URL"
+            android:inputType="textUri"
+            android:autofillHints=""
+            style="@style/BrutInput"/>
+        <EditText
+            android:id="@+id/token_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="TOKEN"
+            android:inputType="text"
+            android:autofillHints=""
+            style="@style/BrutInput"/>
+        <Button
+            android:id="@+id/start_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Connect &amp; Start Bridge"
+            style="@style/BrutBtn.Primary"/>
+        <Button
+            android:id="@+id/stop_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stop Bridge"
+            style="@style/BrutBtn.Danger"/>
+        <Button
+            android:id="@+id/vpn_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="VPN Through Server: OFF"
+            style="@style/BrutBtn.Yellow"/>
+        <Button
+            android:id="@+id/control_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enable Accessibility Control"
+            style="@style/BrutBtn.Yellow"/>
+        <Button
+            android:id="@+id/crash_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Show Crash Log"
+            style="@style/BrutBtn.Neutral"/>
+    </LinearLayout>
+</ScrollView>
